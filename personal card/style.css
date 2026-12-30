@@ -1,0 +1,116 @@
+:root {
+  --room: #1c1a17;
+  --case: #cdbf9f;
+  --case-shade: #8f8268;
+  --glass: #170f02;
+  --amber: #ffb000;
+  --glow: 0 0 6px rgb(255 176 0 / 0.6);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: var(--room);
+  font-family: "VT323", "Courier New", monospace;
+}
+
+.monitor {
+  width: min(360px, 100%);
+  padding: 18px 18px 12px;
+  background: var(--case);
+  border-radius: 14px;
+  box-shadow: inset 0 -6px 0 var(--case-shade), 0 20px 40px rgb(0 0 0 / 0.6);
+}
+
+.screen {
+  position: relative;
+  padding: 18px;
+  color: var(--amber);
+  text-shadow: var(--glow);
+  background: var(--glass);
+  border-radius: 22px;
+  box-shadow: inset 0 0 40px #000;
+  font-size: 1.25rem;
+}
+
+/* scanlines */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.25) 2px 4px);
+  pointer-events: none;
+}
+
+.avatar {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 8px 0;
+  border: 2px solid var(--amber);
+  filter: sepia(1) saturate(2.5) hue-rotate(-8deg) brightness(0.9);
+}
+
+h1 { margin-bottom: 8px; font-size: 2.6rem; font-weight: 400; line-height: 1.1; }
+
+.cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.8em;
+  margin-left: 6px;
+  background: var(--amber);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+.links a {
+  padding: 4px 12px;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid var(--amber);
+}
+
+.links a:hover,
+.links a:focus-visible {
+  color: var(--glass);
+  background: var(--amber);
+  text-shadow: none;
+}
+
+.chin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 8px 4px;
+  color: #3d3627;
+  font-size: 1.1rem;
+}
+
+.chin i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: var(--glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+}
+
+/* GitHub repository list */
+.prompt + .repos { list-style: none; }
+.repos a { color: inherit; overflow-wrap: anywhere; }
+.repos a:hover,
+.repos a:focus-visible { color: var(--glass); background: var(--amber); text-shadow: none; }
+.repos + .links { margin-top: 16px; }
+.repos { margin-bottom: 4px; }
+p + .prompt { margin-top: 14px; }
